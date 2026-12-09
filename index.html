@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn Code — Learn to Code. Build Your Future.</title>
+<meta name="description" content="Learn Python, JavaScript, HTML & CSS and C++ with short interactive lessons, coding challenges and real projects. Free to start, right in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#070a12;
+    --bg-2:#0a0f1c;
+    --surface:#0e1526;
+    --surface-2:#121b31;
+    --surface-3:#16213d;
+    --border:rgba(148,163,184,.16);
+    --border-strong:rgba(148,163,184,.28);
+    --text:#e9eef8;
+    --muted:#9fabc2;
+    --muted-2:#6f7d99;
+    --blue:#5b8cff;
+    --cyan:#38bdf8;
+    --violet:#8f7bff;
+    --green:#34d399;
+    --amber:#fbbf24;
+    --red:#fb7185;
+    --accent:linear-gradient(135deg,#4f7cff 0%,#7a6cff 55%,#9a6bff 100%);
+    --radius:18px;
+    --shadow:0 24px 60px rgba(0,0,0,.45);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  ::selection{background:rgba(91,140,255,.4)}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+  .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+  section{scroll-margin-top:96px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--blue);color:#fff;padding:10px 16px;z-index:200;border-radius:0 0 10px 0;font-weight:600}
+  .skip:focus{left:0}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;gap:9px;justify-content:center;
+    padding:14px 26px;border-radius:12px;border:1px solid transparent;
+    font-weight:600;font-size:15.5px;line-height:1;transition:transform .15s ease,box-shadow .15s ease,background .15s ease,border-color .15s ease;
+    white-space:nowrap;
+  }
+  .btn svg{flex:none}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 28px rgba(99,102,255,.35)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(99,102,255,.45)}
+  .btn-ghost{background:rgba(148,163,184,.07);border-color:var(--border);color:var(--text)}
+  .btn-ghost:hover{background:rgba(148,163,184,.14);border-color:var(--border-strong);transform:translateY(-2px)}
+  .btn-sm{padding:10px 18px;font-size:14px;border-radius:10px}
+  .btn:disabled{opacity:.75;cursor:default;transform:none}
+
+  /* ---------- Navbar ---------- */
+  .site-header{
+    position:sticky;top:0;z-index:100;
+    background:rgba(7,10,18,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav{display:flex;align-items:center;gap:28px;height:68px}
+  .logo{display:flex;align-items:center;gap:11px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;letter-spacing:-.01em}
+  .logo-mark{
+    width:36px;height:36px;border-radius:10px;background:var(--accent);
+    display:grid;place-items:center;color:#fff;font-family:"JetBrains Mono",monospace;font-size:15px;font-weight:700;
+    box-shadow:0 8px 20px rgba(99,102,255,.4);flex:none;
+  }
+  .logo em{font-style:normal;color:var(--cyan)}
+  .nav-links{display:flex;gap:6px;margin-left:8px}
+  .nav-links a{
+    padding:9px 14px;border-radius:9px;font-size:14.5px;font-weight:500;color:var(--muted);transition:color .15s,background .15s;
+  }
+  .nav-links a:hover{color:var(--text);background:rgba(148,163,184,.09)}
+  .nav-actions{margin-left:auto;display:flex;align-items:center;gap:10px}
+  .nav-toggle{
+    display:none;margin-left:auto;width:42px;height:42px;border-radius:10px;
+    background:rgba(148,163,184,.08);border:1px solid var(--border);color:var(--text);place-items:center;
+  }
+  .nav-toggle svg{width:20px;height:20px}
+  .mobile-menu{display:none;border-top:1px solid var(--border);padding:10px 0 16px}
+  .mobile-menu.open{display:block}
+  .mobile-menu a{display:block;padding:12px 6px;font-weight:500;color:var(--muted);border-bottom:1px solid rgba(148,163,184,.08)}
+  .mobile-menu a:hover{color:var(--text)}
+  .mobile-menu .btn{width:100%;margin-top:14px}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;padding:76px 0 84px;
+    background:
+      radial-gradient(900px 480px at 85% -10%,rgba(91,140,255,.14),transparent 60%),
+      radial-gradient(700px 420px at -10% 10%,rgba(143,123,255,.10),transparent 60%),
+      var(--bg);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);
+    background-size:46px 46px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+            mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+  }
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;
+    background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);color:#7dd3fc;
+    font-size:13px;font-weight:600;letter-spacing:.02em;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(52,211,153,.15)}
+  .hero h1{
+    font-family:"Space Grotesk",sans-serif;font-weight:700;letter-spacing:-.025em;
+    font-size:clamp(40px,5.4vw,64px);line-height:1.06;margin:22px 0 20px;
+  }
+  .hero h1 .grad{
+    background:linear-gradient(92deg,#60a5fa 0%,#818cf8 55%,#a78bfa 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero-sub{font-size:18px;color:var(--muted);max-width:520px}
+  .hero-sub strong{color:var(--text);font-weight:600}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+  .hero-note{margin-top:14px;font-size:13.5px;color:var(--muted-2)}
+  .hero-proof{display:flex;align-items:center;gap:14px;margin-top:30px;flex-wrap:wrap}
+  .avatars{display:flex}
+  .avatars span{
+    width:36px;height:36px;border-radius:50%;border:2px solid var(--bg);
+    display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;margin-left:-9px;
+  }
+  .avatars span:first-child{margin-left:0}
+  .proof-text{font-size:14px;color:var(--muted)}
+  .proof-text strong{color:var(--text)}
+  .stars{display:inline-flex;gap:2px;color:var(--amber);vertical-align:-2px;margin-right:4px}
+  .stars svg{width:15px;height:15px}
+  .hero-stats{display:flex;gap:0;margin-top:38px;border-top:1px solid var(--border);padding-top:24px;max-width:520px}
+  .hero-stats div{flex:1;padding-right:16px}
+  .hero-stats div + div{border-left:1px solid var(--border);padding-left:20px}
+  .hero-stats b{font-family:"Space Grotesk",sans-serif;font-size:24px;font-weight:700;display:block;line-height:1.15}
+  .hero-stats span{font-size:13px;color:var(--muted-2)}
+
+  /* Editor card */
+  .hero-visual{position:relative}
+  .editor{
+    background:linear-gradient(180deg,#0d1426,#0a101f);
+    border:1px solid var(--border-strong);border-radius:20px;overflow:hidden;
+    box-shadow:var(--shadow),0 0 0 1px rgba(91,140,255,.06),0 0 90px rgba(99,102,255,.12);
+  }
+  .editor-bar{display:flex;align-items:center;gap:14px;padding:13px 16px;border-bottom:1px solid var(--border);background:rgba(148,163,184,.05)}
+  .win-dots{display:flex;gap:7px}
+  .win-dots i{width:11px;height:11px;border-radius:50%;display:block}
+  .win-dots i:nth-child(1){background:#f87171}.win-dots i:nth-child(2){background:#fbbf24}.win-dots i:nth-child(3){background:#34d399}
+  .editor-tab{
+    display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--text);
+    background:var(--surface-3);border:1px solid var(--border);padding:6px 12px;border-radius:8px;
+  }
+  .editor-tab .py-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan)}
+  .editor-lesson{margin-left:auto;font-size:12px;color:var(--muted-2);font-weight:600;text-align:right}
+  .editor-lesson b{color:var(--cyan)}
+  .editor-task{padding:16px 20px 4px;font-size:14px;color:var(--muted)}
+  .editor-task strong{color:var(--text)}
+  .code{padding:12px 20px 6px;font-family:"JetBrains Mono",monospace;font-size:14.5px;line-height:1.85;overflow-x:auto}
+  .code .ln{display:flex;gap:16px;white-space:pre}
+  .code .no{color:#42506e;width:16px;flex:none;text-align:right;user-select:none}
+  .tok-k{color:#c4b5fd}.tok-s{color:#86efac}.tok-f{color:#7dd3fc}.tok-n{color:#fbbf24}.tok-c{color:#5b6b8c;font-style:italic}.tok-v{color:#e9eef8}.tok-p{color:#8ea0c2}
+  .caret{display:inline-block;width:8px;height:17px;background:var(--cyan);vertical-align:-3px;animation:blink 1s steps(1) infinite;border-radius:1px}
+  @keyframes blink{50%{opacity:0}}
+  .editor-foot{display:flex;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--border);background:rgba(148,163,184,.04);flex-wrap:wrap}
+  .run-btn{
+    display:inline-flex;align-items:center;gap:8px;background:#14532d;border:1px solid rgba(52,211,153,.45);color:#6ee7b7;
+    font-family:"JetBrains Mono",monospace;font-size:13.5px;font-weight:700;padding:9px 18px;border-radius:9px;transition:background .15s,transform .15s;
+  }
+  .run-btn:hover{background:#166534;transform:translateY(-1px)}
+  .run-btn.done{background:rgba(52,211,153,.16);color:#6ee7b7;border-color:rgba(52,211,153,.5)}
+  .editor-progress{flex:1;min-width:130px}
+  .editor-progress .bar{height:6px;border-radius:99px;background:rgba(148,163,184,.15);overflow:hidden}
+  .editor-progress .bar i{display:block;height:100%;width:25%;background:var(--accent);border-radius:99px;transition:width .8s ease}
+  .editor-progress small{font-size:11.5px;color:var(--muted-2)}
+  .output{border-top:1px solid var(--border);background:#05080f;padding:0 20px;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .4s ease}
+  .output.show{max-height:170px;padding:14px 20px}
+  .output .cmd{font-family:"JetBrains Mono",monospace;font-size:12.5px;color:var(--muted-2)}
+  .output .line{font-family:"JetBrains Mono",monospace;font-size:14px;color:#d1fae5;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s}
+  .output .line.on{opacity:1;transform:none}
+  .output .line .ok{color:var(--green);font-weight:700}
+  .float-card{
+    position:absolute;display:flex;align-items:center;gap:11px;
+    background:rgba(14,21,38,.92);border:1px solid var(--border-strong);border-radius:14px;
+    padding:11px 16px 11px 12px;box-shadow:0 16px 40px rgba(0,0,0,.5);backdrop-filter:blur(8px);
+    font-size:13px;z-index:2;
+  }
+  .float-card b{display:block;font-size:14px;line-height:1.25}
+  .float-card small{color:var(--muted);font-size:12px}
+  .float-icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none}
+  .float-streak{top:-22px;right:18px}
+  .float-xp{bottom:-20px;left:-14px}
+  .float-xp.pop{animation:pop .5s ease}
+  @keyframes pop{40%{transform:scale(1.08)}}
+
+  /* ---------- Section base ---------- */
+  .section{padding:88px 0}
+  .section-alt{background:var(--bg-2);border-block:1px solid var(--border)}
+  .section-head{max-width:640px;margin-bottom:42px}
+  .section-head.center{margin-inline:auto;text-align:center}
+  .kicker{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);display:block;margin-bottom:12px}
+  .section-head h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,3.6vw,40px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+  .section-head p{color:var(--muted);margin-top:12px;font-size:16.5px}
+
+  /* ---------- Courses ---------- */
+  .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:30px}
+  .filter-btn{
+    padding:9px 17px;border-radius:999px;border:1px solid var(--border);background:rgba(148,163,184,.06);
+    color:var(--muted);font-size:14px;font-weight:600;transition:all .15s;
+  }
+  .filter-btn:hover{color:var(--text);border-color:var(--border-strong)}
+  .filter-btn.active{background:var(--accent);border-color:transparent;color:#fff;box-shadow:0 8px 22px rgba(99,102,255,.32)}
+  .course-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .course-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px;display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+  }
+  .course-card:hover{transform:translateY(-5px);border-color:var(--border-strong);box-shadow:0 20px 44px rgba(0,0,0,.4)}
+  .course-card.hidden{display:none}
+  .course-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+  .lang-mark{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:17px}
+  .mark-py{background:linear-gradient(135deg,#1d4ed8,#0ea5e9);color:#fff}
+  .mark-js{background:linear-gradient(135deg,#f59e0b,#facc15);color:#422006}
+  .mark-web{background:linear-gradient(135deg,#ea580c,#db2777);color:#fff;font-size:15px}
+  .mark-cpp{background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff;font-size:15px}
+  .level{font-size:11.5px;font-weight:700;letter-spacing:.04em;padding:5px 10px;border-radius:999px;border:1px solid;text-transform:uppercase}
+  .level-beg{color:#6ee7b7;border-color:rgba(52,211,153,.4);background:rgba(52,211,153,.09)}
+  .level-mid{color:#fcd34d;border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.09)}
+  .course-card h3{font-family:"Space Grotesk",sans-serif;font-size:20px;font-weight:700;margin-bottom:8px}
+  .course-card p{font-size:14.5px;color:var(--muted);flex:1}
+  .course-meta{display:flex;gap:14px;margin:16px 0 14px;font-size:12.5px;color:var(--muted-2);font-weight:500;flex-wrap:wrap}
+  .course-meta span{display:inline-flex;align-items:center;gap:5px}
+  .course-meta svg{width:13px;height:13px}
+  .tags{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+  .tags span{font-size:12px;font-weight:600;color:var(--muted);background:rgba(148,163,184,.1);padding:4px 10px;border-radius:6px;font-family:"JetBrains Mono",monospace}
+  .course-foot{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--border);padding-top:16px}
+  .rating{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600}
+  .rating svg{width:15px;height:15px;color:var(--amber)}
+  .rating small{color:var(--muted-2);font-weight:500}
+  .course-link{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:14.5px;color:var(--cyan)}
+  .course-link svg{transition:transform .15s}
+  .course-link:hover svg{transform:translateX(3px)}
+
+  /* ---------- How it works ---------- */
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
+  .step-num{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--cyan);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px}
+  .step h3{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:8px}
+  .step p{font-size:14.5px;color:var(--muted)}
+
+  /* ---------- Challenges + progress ---------- */
+  .lab-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:start}
+  .panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px}
+  .panel h3{font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:700}
+  .panel .panel-sub{color:var(--muted);font-size:14.5px;margin-top:6px}
+  .challenge-list{display:grid;gap:10px;margin-top:20px}
+  .challenge-item{
+    display:flex;align-items:center;gap:14px;text-align:left;width:100%;
+    background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:15px 18px;color:var(--text);
+    transition:border-color .15s,background .15s;
+  }
+  .challenge-item:hover{border-color:var(--border-strong)}
+  .challenge-item.active{border-color:rgba(91,140,255,.6);background:rgba(91,140,255,.09);box-shadow:inset 3px 0 0 var(--blue)}
+  .challenge-item .ci-icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px}
+  .challenge-item b{display:block;font-size:15px}
+  .challenge-item small{color:var(--muted);font-size:13px}
+  .challenge-item .ci-meta{margin-left:auto;text-align:right;flex:none}
+  .xp{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:#fcd34d}
+  .diff{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:3px}
+  .diff-easy{color:#6ee7b7}.diff-med{color:#fcd34d}
+  .practice{margin-top:20px;background:#080d18;border:1px solid var(--border-strong);border-radius:16px;overflow:hidden}
+  .practice-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .practice-head .ph-tag{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;color:var(--cyan);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);padding:4px 9px;border-radius:6px}
+  .practice-head b{font-size:15px}
+  .practice-prompt{padding:14px 18px 4px;font-size:14.5px;color:var(--muted)}
+  .practice-prompt code{font-family:"JetBrains Mono",monospace;color:#7dd3fc;font-size:13px;background:rgba(56,189,248,.08);padding:1px 6px;border-radius:5px}
+  #codeInput{
+    width:100%;background:transparent;border:0;resize:vertical;color:#dbe7ff;
+    font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.75;padding:14px 18px;min-height:118px;
+  }
+  #codeInput:focus{outline:none;background:rgba(91,140,255,.04)}
+  .practice-foot{display:flex;gap:10px;align-items:center;padding:14px 18px;border-top:1px solid var(--border);flex-wrap:wrap}
+  .test-results{padding:0 18px 16px;display:grid;gap:8px}
+  .test-results:empty{padding:0}
+  .test-row{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-family:"JetBrains Mono",monospace;padding:10px 13px;border-radius:9px;border:1px solid var(--border);background:rgba(148,163,184,.05);color:var(--muted)}
+  .test-row .t-ico{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:1px}
+  .test-row.pass{border-color:rgba(52,211,153,.35);color:#a7f3d0}
+  .test-row.pass .t-ico{background:rgba(52,211,153,.2);color:#6ee7b7}
+  .test-row.fail{border-color:rgba(251,113,133,.35);color:#fecdd3}
+  .test-row.fail .t-ico{background:rgba(251,113,133,.18);color:#fda4af}
+  .test-verdict{font-size:14px;font-weight:600;padding:2px 18px 14px;color:var(--muted)}
+  .test-verdict.win{color:#6ee7b7}
+
+  /* Progress dashboard */
+  .progress-panel{position:sticky;top:92px}
+  .pp-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .streak-chip{display:inline-flex;align-items:center;gap:7px;background:rgba(249,115,22,.12);border:1px solid rgba(249,115,22,.35);color:#fdba74;font-weight:700;font-size:13.5px;padding:7px 13px;border-radius:999px}
+  .streak-chip svg{width:16px;height:16px}
+  .week-row{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:20px}
+  .day{text-align:center}
+  .day .d-bar{height:52px;border-radius:9px;background:rgba(148,163,184,.1);position:relative;overflow:hidden;margin-bottom:7px}
+  .day .d-fill{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(180deg,var(--cyan),var(--blue));border-radius:9px 9px 0 0}
+  .day.done .d-fill{background:linear-gradient(180deg,#38bdf8,#2563eb)}
+  .day.today .d-bar{border:1.5px solid var(--cyan)}
+  .day span{font-size:11px;font-weight:600;color:var(--muted-2);text-transform:uppercase;letter-spacing:.05em}
+  .day.today span{color:var(--cyan)}
+  .heatmap{margin-top:6px}
+  .heatmap-lbl{font-size:12px;color:var(--muted-2);font-weight:600;margin-bottom:9px;display:flex;justify-content:space-between}
+  .heat-grid{display:grid;grid-template-columns:repeat(14,1fr);gap:4px}
+  .heat-grid i{aspect-ratio:1;border-radius:3.5px;background:rgba(148,163,184,.12);display:block}
+  .heat-grid i.l1{background:rgba(56,189,248,.3)}
+  .heat-grid i.l2{background:rgba(56,189,248,.55)}
+  .heat-grid i.l3{background:rgba(91,140,255,.8)}
+  .heat-grid i.l4{background:#818cf8}
+  .divider{border:0;border-top:1px solid var(--border);margin:24px -26px}
+  .skill-row{margin-bottom:16px}
+  .skill-row:last-of-type{margin-bottom:0}
+  .skill-lbl{display:flex;justify-content:space-between;font-size:13.5px;font-weight:600;margin-bottom:7px}
+  .skill-lbl small{color:var(--muted-2);font-weight:500}
+  .skill-bar{height:8px;border-radius:99px;background:rgba(148,163,184,.13);overflow:hidden}
+  .skill-bar i{display:block;height:100%;width:0;border-radius:99px;transition:width 1s cubic-bezier(.22,1,.36,1)}
+  .next-up{display:flex;gap:14px;align-items:center;background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:16px 18px;margin-top:22px}
+  .next-up .nu-icon{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#1d4ed8,#0ea5e9);display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:14px;color:#fff;flex:none}
+  .next-up b{display:block;font-size:15px}
+  .next-up small{color:var(--muted);font-size:13px}
+  .achievements{display:flex;gap:10px;margin-top:18px}
+  .badge{text-align:center;flex:1;background:rgba(148,163,184,.06);border:1px solid var(--border);border-radius:13px;padding:13px 6px}
+  .badge .b-ico{width:38px;height:38px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center}
+  .badge b{display:block;font-size:12px;line-height:1.35}
+  .badge small{font-size:11px;color:var(--muted-2)}
+  .badge.locked{opacity:.5}
+  .badge.locked .b-ico{filter:grayscale(1)}
+
+  /* ---------- CTA ---------- */
+  .cta-card{
+    position:relative;border-radius:24px;padding:56px 40px;text-align:center;overflow:hidden;
+    background:linear-gradient(160deg,#101a33,#0b1120 60%);border:1px solid var(--border-strong);
+  }
+  .cta-card::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 260px at 50% -40px,rgba(99,102,255,.28),transparent 70%);pointer-events:none}
+  .cta-card h2{position:relative;font-family:"Space Grotesk",sans-serif;font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:-.02em}
+  .cta-card p{position:relative;color:var(--muted);max-width:520px;margin:14px auto 28px;font-size:16.5px}
+  .cta-card .hero-cta{position:relative;justify-content:center;margin-top:0}
+  .cta-fine{position:relative;margin-top:16px;font-size:13px;color:var(--muted-2)}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--border);background:var(--bg-2);padding:56px 0 30px}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
+  .footer-brand p{color:var(--muted);font-size:14px;margin-top:14px;max-width:280px}
+  footer h4{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);margin-bottom:15px}
+  footer ul{list-style:none;display:grid;gap:10px}
+  footer ul a{color:var(--muted);font-size:14px;transition:color .15s}
+  footer ul a:hover{color:var(--cyan)}
+  .footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted-2)}
+
+  /* ---------- Modal ---------- */
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(3,6,12,.72);backdrop-filter:blur(6px);z-index:150;
+    display:none;place-items:center;padding:20px;
+  }
+  .modal-backdrop.open{display:grid}
+  .modal{background:var(--surface);border:1px solid var(--border-strong);border-radius:20px;width:min(400px,100%);padding:32px 30px;box-shadow:var(--shadow);position:relative}
+  .modal h3{font-family:"Space Grotesk",sans-serif;font-size:23px;margin-bottom:6px}
+  .modal .m-sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+  .modal label{display:block;font-size:13.5px;font-weight:600;margin-bottom:7px}
+  .modal input{
+    width:100%;background:var(--bg-2);border:1px solid var(--border);border-radius:11px;color:var(--text);
+    padding:13px 15px;font-size:15px;margin-bottom:16px;font-family:inherit;
+  }
+  .modal input:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px rgba(91,140,255,.18)}
+  .modal .btn{width:100%}
+  .modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:10px;background:rgba(148,163,184,.08);border:1px solid var(--border);color:var(--muted);display:grid;place-items:center;font-size:16px}
+  .modal-close:hover{color:var(--text)}
+  .modal-msg{display:none;margin-top:16px;font-size:14px;text-align:center;padding:12px;border-radius:10px}
+  .modal-msg.ok{display:block;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.35);color:#6ee7b7}
+  .modal-alt{margin-top:18px;text-align:center;font-size:13.5px;color:var(--muted)}
+  .modal-alt a{color:var(--cyan);font-weight:600}
+
+  /* ---------- Reveal animation ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:1020px){
+    .course-grid{grid-template-columns:repeat(2,1fr)}
+    .hero-grid{gap:44px}
+  }
+  @media (max-width:920px){
+    .hero-grid{grid-template-columns:1fr;gap:64px}
+    .hero-sub{max-width:640px}
+    .lab-grid{grid-template-columns:1fr}
+    .progress-panel{position:static}
+    .steps-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .nav-links,.nav-actions .btn{display:none}
+    .nav-toggle{display:grid}
+    .section{padding:64px 0}
+    .hero{padding:52px 0 64px}
+  }
+  @media (max-width:540px){
+    .wrap{width:calc(100% - 32px)}
+    .course-grid{grid-template-columns:1fr}
+    .hero-stats b{font-size:20px}
+    .float-streak{top:-16px;right:6px}
+    .float-xp{left:4px}
+    .cta-card{padding:44px 22px}
+    .footer-grid{grid-template-columns:1fr}
+    .hero-cta .btn{flex:1}
+    .panel{padding:20px}
+    .divider{margin:22px -20px}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ================= NAVBAR ================= -->
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="logo" href="#" aria-label="Learn Code home">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        Learn<em>Code</em>
+      </a>
+      <div class="nav-links">
+        <a href="#courses">Courses</a>
+        <a href="#challenges">Challenges</a>
+        <a href="#how">How it works</a>
+        <a href="#progress">Progress</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" data-open-login type="button">Log in</button>
+        <a class="btn btn-primary btn-sm" href="#courses">Start free</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#courses">Courses</a>
+      <a href="#challenges">Challenges</a>
+      <a href="#how">How it works</a>
+      <a href="#progress">Progress</a>
+      <button class="btn btn-ghost" data-open-login type="button">Log in</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> Free interactive lessons · No setup needed</span>
+      <h1>Learn to Code.<br><span class="grad">Build Your Future.</span></h1>
+      <p class="hero-sub">Master <strong>Python, JavaScript, web development and more</strong> with short lessons, real projects and instant feedback — all in your browser. No downloads, no experience required.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#courses">
+          Start Learning
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#challenges">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 9-5 3 5 3M15 9l5 3-5 3"/></svg>
+          Try a challenge
+        </a>
+      </div>
+      <p class="hero-note">First lesson takes about 5 minutes. No credit card required.</p>
+      <div class="hero-proof">
+        <div class="avatars" aria-hidden="true">
+          <span style="background:#2563eb">SM</span>
+          <span style="background:#7c3aed">AK</span>
+          <span style="background:#db2777">JR</span>
+          <span style="background:#059669">TP</span>
+          <span style="background:#d97706">+</span>
+        </div>
+        <p class="proof-text">
+          <span class="stars" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+          </span>
+          <strong>52,000+ beginners</strong> started learning here
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div><b><span data-count="320">320</span>+</b><span>Interactive lessons</span></div>
+        <div><b><span data-count="86">86</span></b><span>Hands-on projects</span></div>
+        <div><b><span data-count="4.9" data-decimal="1">4.9</span>/5</b><span>Learner rating</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal in">
+      <div class="float-card float-streak" aria-hidden="true">
+        <span class="float-icon" style="background:rgba(249,115,22,.15);color:#fb923c">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.7 2.3c.2-.3.9-.2 1 .2.6 2.5 1.9 4.4 3.4 6A7.9 7.9 0 0 1 21 14a8 8 0 1 1-16 0c0-3.2 1.9-5.6 3.8-7.8.6-.7 1.2-1.5 1.7-2.3.4-.6 1.1-2.2 2.2-1.6zM9 16a3.5 3.5 0 0 0 6.8 1.2c-.7-1-1.6-1.9-2.4-2.8-.3-.4-.7-.9-1.2-1.1-.6.5-1 1.2-1.6 1.9-.4.5-.9 1-1.6.8z" transform="scale(.9) translate(1.3 1)"/></svg>
+        </span>
+        <span><b>12-day streak</b><small>Keep it going</small></span>
+      </div>
+
+      <div class="editor" aria-label="Interactive code editor preview">
+        <div class="editor-bar">
+          <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="editor-tab"><span class="py-dot" aria-hidden="true"></span>variables.py</span>
+          <span class="editor-lesson">Lesson <b id="lessonNum">3</b> of 12</span>
+        </div>
+        <p class="editor-task">Your turn: print a greeting that introduces you, then press <strong>Run</strong>.</p>
+        <div class="code" aria-hidden="true">
+          <div class="ln"><span class="no">1</span><span><span class="tok-c"># Meet Python variables</span></span></div>
+          <div class="ln"><span class="no">2</span><span><span class="tok-v">name</span> <span class="tok-p">=</span> <span class="tok-s">"Alex"</span></span></div>
+          <div class="ln"><span class="no">3</span><span><span class="tok-v">goal</span> <span class="tok-p">=</span> <span class="tok-s">"build my first app"</span></span></div>
+          <div class="ln"><span class="no">4</span><span>&nbsp;</span></div>
+          <div class="ln"><span class="no">5</span><span><span class="tok-f">print</span><span class="tok-p">(</span><span class="tok-s">f</span><span class="tok-s">"Hi, I'm </span><span class="tok-p">{</span><span class="tok-v">name</span><span class="tok-p">}</span><span class="tok-s">!"</span><span class="tok-p">)</span></span></div>
+          <div class="ln"><span class="no">6</span><span><span class="tok-f">print</span><span class="tok-p">(</span><span class="tok-s">f</span><span class="tok-s">"I want to </span><span class="tok-p">{</span><span class="tok-v">goal</span><span class="tok-p">}</span><span class="tok-s">."</span><span class="tok-p">)</span> <span class="caret"></span></span></div>
+        </div>
+        <div class="output" id="heroOutput" aria-live="polite">
+          <p class="cmd">$ python variables.py</p>
+          <p class="line" data-line>Hi, I'm Alex!</p>
+          <p class="line" data-line>I want to build my first app.</p>
+          <p class="line" data-line><span class="ok">✓ Correct.</span> Variables store values you can reuse anywhere.</p>
+        </div>
+        <div class="editor-foot">
+          <button class="run-btn" id="runHeroBtn" type="button">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+            <span id="runHeroLabel">Run code</span>
+          </button>
+          <div class="editor-progress">
+            <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="heroBarWrap"><i id="heroBar"></i></div>
+            <small id="heroProgressText">25% of this lesson complete</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="float-card float-xp" id="xpCard" aria-hidden="true">
+        <span class="float-icon" style="background:rgba(251,191,36,.15);color:#fcd34d">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+        </span>
+        <span><b>+50 XP</b><small id="xpText">for finishing this lesson</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COURSES ================= -->
+<section class="section" id="courses">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Start anywhere</span>
+      <h2>Courses built for beginners</h2>
+      <p>Every course starts from zero, teaches one idea at a time, and ends with something you actually built. Pick a path — you can switch any time.</p>
+    </div>
+
+    <div class="filters" role="group" aria-label="Filter courses" id="courseFilters">
+      <button class="filter-btn active" type="button" data-filter="all">All courses</button>
+      <button class="filter-btn" type="button" data-filter="beginner">Beginner friendly</button>
+      <button class="filter-btn" type="button" data-filter="web">Web development</button>
+      <button class="filter-btn" type="button" data-filter="core">Core programming</button>
+    </div>
+
+    <div class="course-grid" id="courseGrid">
+      <!-- Python -->
+      <article class="course-card reveal" data-tags="beginner core">
+        <div class="course-top">
+          <span class="lang-mark mark-py" aria-hidden="true">Py</span>
+          <span class="level level-beg">Beginner</span>
+        </div>
+        <h3>Python</h3>
+        <p>The friendliest first language. Automate tasks, work with data, and build your first scripts from lesson one.</p>
+        <div class="course-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 18 hrs</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/></svg> 96 lessons</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 9-5 3 5 3M15 9l5 3-5 3"/></svg> 12 projects</span>
+        </div>
+        <div class="tags"><span>variables</span><span>loops</span><span>functions</span></div>
+        <div class="course-foot">
+          <span class="rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>4.9 <small>(8.2k)</small></span>
+          <a class="course-link" href="#challenges">Explore <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <!-- JavaScript -->
+      <article class="course-card reveal" data-tags="beginner web">
+        <div class="course-top">
+          <span class="lang-mark mark-js" aria-hidden="true">JS</span>
+          <span class="level level-beg">Beginner</span>
+        </div>
+        <h3>JavaScript</h3>
+        <p>Make pages react: buttons that respond, forms that validate, and interfaces that feel alive. The language of the web.</p>
+        <div class="course-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 22 hrs</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/></svg> 118 lessons</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 9-5 3 5 3M15 9l5 3-5 3"/></svg> 15 projects</span>
+        </div>
+        <div class="tags"><span>DOM</span><span>events</span><span>fetch</span></div>
+        <div class="course-foot">
+          <span class="rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>4.8 <small>(6.7k)</small></span>
+          <a class="course-link" href="#challenges">Explore <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <!-- HTML & CSS -->
+      <article class="course-card reveal" data-tags="beginner web">
+        <div class="course-top">
+          <span class="lang-mark mark-web" aria-hidden="true">&lt;/&gt;</span>
+          <span class="level level-beg">Beginner</span>
+        </div>
+        <h3>HTML &amp; CSS</h3>
+        <p>Structure and style real web pages. By the end you'll have designed and published a site you're proud to share.</p>
+        <div class="course-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 14 hrs</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/></svg> 74 lessons</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 9-5 3 5 3M15 9l5 3-5 3"/></svg> 9 projects</span>
+        </div>
+        <div class="tags"><span>flexbox</span><span>responsive</span><span>design</span></div>
+        <div class="course-foot">
+          <span class="rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>4.9 <small>(9.1k)</small></span>
+          <a class="course-link" href="#challenges">Explore <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+
+      <!-- C++ -->
+      <article class="course-card reveal" data-tags="core">
+        <div class="course-top">
+          <span class="lang-mark mark-cpp" aria-hidden="true">C++</span>
+          <span class="level level-mid">Intermediate</span>
+        </div>
+        <h3>C++</h3>
+        <p>Go deeper into how computers really work — memory, performance and problem-solving used in games and systems.</p>
+        <div class="course-meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 26 hrs</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/></svg> 132 lessons</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 9-5 3 5 3M15 9l5 3-5 3"/></svg> 10 projects</span>
+        </div>
+        <div class="tags"><span>pointers</span><span>OOP</span><span>algorithms</span></div>
+        <div class="course-foot">
+          <span class="rating"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>4.7 <small>(3.4k)</small></span>
+          <a class="course-link" href="#challenges">Explore <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+    <p id="filterEmpty" hidden style="color:var(--muted);margin-top:18px;font-size:14.5px">No courses match this filter yet — try “All courses”.</p>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section section-alt" id="how" style="padding:72px 0">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="kicker">How it works</span>
+      <h2>Small steps. Real skills.</h2>
+      <p>No 40-hour video marathons. You learn by writing code from the very first minute.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal">
+        <span class="step-num">01</span>
+        <h3>Learn the idea</h3>
+        <p>Each lesson explains one concept in plain language with a concrete example — never more than a five-minute read.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">02</span>
+        <h3>Practice instantly</h3>
+        <p>Type real code in your browser and get checked right away. Stuck? A hint nudges you forward without giving up the answer.</p>
+      </div>
+      <div class="step reveal">
+        <span class="step-num">03</span>
+        <h3>Build something real</h3>
+        <p>Finish each course with a project you chose yourself — a game, a tool, a website — ready to show others.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CHALLENGES + PROGRESS ================= -->
+<section class="section" id="challenges">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Practice &amp; progress</span>
+      <h2>Challenges that make it stick</h2>
+      <p>Short problems, checked as you type, worth XP toward your weekly goal. Try one right here — pick a challenge and run the tests.</p>
+    </div>
+
+    <div class="lab-grid">
+      <!-- Left: challenges + practice -->
+      <div class="panel reveal">
+        <h3>Today's challenges</h3>
+        <p class="panel-sub">New problems every day. Earn XP for every test you pass.</p>
+
+        <div class="challenge-list" id="challengeList" role="tablist" aria-label="Coding challenges">
+          <button class="challenge-item active" type="button" data-challenge="double" role="tab" aria-selected="true">
+            <span class="ci-icon" style="background:rgba(91,140,255,.15);color:#93c5fd">×2</span>
+            <span><b>Double the numbers</b><small>Return each number multiplied by 2</small></span>
+            <span class="ci-meta"><span class="xp">+20 XP</span><span class="diff diff-easy">Easy</span></span>
+          </button>
+          <button class="challenge-item" type="button" data-challenge="greet" role="tab" aria-selected="false">
+            <span class="ci-icon" style="background:rgba(52,211,153,.13);color:#6ee7b7">Hi!</span>
+            <span><b>Greet a learner</b><small>Build a friendly greeting string</small></span>
+            <span class="ci-meta"><span class="xp">+10 XP</span><span class="diff diff-easy">Easy</span></span>
+          </button>
+          <button class="challenge-item" type="button" data-challenge="evens" role="tab" aria-selected="false">
+            <span class="ci-icon" style="background:rgba(143,123,255,.15);color:#c4b5fd">2n</span>
+            <span><b>Keep only the evens</b><small>Filter an array down to even numbers</small></span>
+            <span class="ci-meta"><span class="xp">+20 XP</span><span class="diff diff-med">Medium</span></span>
+          </button>
+        </div>
+
+        <div class="practice" aria-label="Challenge practice editor">
+          <div class="practice-head">
+            <span class="ph-tag" id="practiceTag">Array basics</span>
+            <b id="practiceTitle">Double the numbers</b>
+            <span class="xp" id="practiceXp" style="margin-left:auto">+20 XP</span>
+          </div>
+          <p class="practice-prompt" id="practicePrompt"></p>
+          <label class="sr-only" for="codeInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your code</label>
+          <textarea id="codeInput" spellcheck="false" aria-label="Your code editor"></textarea>
+          <div class="practice-foot">
+            <button class="btn btn-primary btn-sm" id="runTestsBtn" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+              Run tests
+            </button>
+            <button class="btn btn-ghost btn-sm" id="resetCodeBtn" type="button">Reset starter code</button>
+            <span id="practiceStatus" style="margin-left:auto;font-size:13px;color:var(--muted-2)"></span>
+          </div>
+          <div class="test-results" id="testResults" aria-live="polite"></div>
+          <p class="test-verdict" id="testVerdict"></p>
+        </div>
+      </div>
+
+      <!-- Right: progress -->
+      <div class="panel progress-panel reveal" id="progress">
+        <div class="pp-head">
+          <div>
+            <h3>Your progress</h3>
+            <p class="panel-sub">Consistency beats cramming.</p>
+          </div>
+          <span class="streak-chip">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.7 2.3c.2-.3.9-.2 1 .2.6 2.5 1.9 4.4 3.4 6A7.9 7.9 0 0 1 21 14a8 8 0 1 1-16 0c0-3.2 1.9-5.6 3.8-7.8.6-.7 1.2-1.5 1.7-2.3.4-.6 1.1-2.2 2.2-1.6zM9 16a3.5 3.5 0 0 0 6.8 1.2c-.7-1-1.6-1.9-2.4-2.8-.3-.4-.7-.9-1.2-1.1-.6.5-1 1.2-1.6 1.9-.4.5-.9 1-1.6.8z" transform="scale(.9) translate(1.3 1)"/></svg>
+            12 days
+          </span>
+        </div>
+
+        <div class="week-row" id="weekRow" aria-label="This week's activity"></div>
+
+        <hr class="divider">
+
+        <div class="heatmap">
+          <p class="heatmap-lbl"><span>Last 14 weeks</span><span>Less → More</span></p>
+          <div class="heat-grid" id="heatGrid" aria-hidden="true"></div>
+        </div>
+
+        <hr class="divider">
+
+        <div id="skillBars">
+          <div class="skill-row">
+            <p class="skill-lbl"><span>Python</span><small data-pct>68%</small></p>
+            <div class="skill-bar"><i data-progress="68" style="width:68%;background:linear-gradient(90deg,#2563eb,#38bdf8)"></i></div>
+          </div>
+          <div class="skill-row">
+            <p class="skill-lbl"><span>JavaScript</span><small data-pct>42%</small></p>
+            <div class="skill-bar"><i data-progress="42" style="width:42%;background:linear-gradient(90deg,#d97706,#fbbf24)"></i></div>
+          </div>
+          <div class="skill-row">
+            <p class="skill-lbl"><span>HTML &amp; CSS</span><small data-pct>81%</small></p>
+            <div class="skill-bar"><i data-progress="81" style="width:81%;background:linear-gradient(90deg,#ea580c,#f472b6)"></i></div>
+          </div>
+        </div>
+
+        <div class="next-up">
+          <span class="nu-icon" aria-hidden="true">Py</span>
+          <span style="flex:1;min-width:0"><b>Next up: Functions in Python</b><small>Lesson 14 · about 6 minutes</small></span>
+          <a class="btn btn-primary btn-sm" href="#courses">Resume</a>
+        </div>
+
+        <div class="achievements">
+          <div class="badge">
+            <span class="b-ico" style="background:rgba(56,189,248,.15);color:#7dd3fc">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+            </span>
+            <b>First Loop</b><small>First code written</small>
+          </div>
+          <div class="badge">
+            <span class="b-ico" style="background:rgba(249,115,22,.15);color:#fb923c">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.7 2.3c.2-.3.9-.2 1 .2.6 2.5 1.9 4.4 3.4 6A7.9 7.9 0 0 1 21 14a8 8 0 1 1-16 0c0-3.2 1.9-5.6 3.8-7.8.6-.7 1.2-1.5 1.7-2.3.4-.6 1.1-2.2 2.2-1.6z" transform="scale(.9) translate(1.3 1)"/></svg>
+            </span>
+            <b>7-Day Streak</b><small>Earned</small>
+          </div>
+          <div class="badge locked">
+            <span class="b-ico" style="background:rgba(251,191,36,.15);color:#fcd34d">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+            </span>
+            <b>Bug Hunter</b><small>Fix 10 bugs</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="section" style="padding-top:8px">
+  <div class="wrap">
+    <div class="cta-card reveal">
+      <h2>Your first lesson takes five minutes.</h2>
+      <p>Write your first line of code today, earn your first badge this week, and build something real this month. Start free — upgrade only if you want to.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#courses">Start Learning
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#challenges">Try a challenge first</a>
+      </div>
+      <p class="cta-fine">Free forever plan · No credit card · Works on phone, tablet and computer</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="logo" href="#" aria-label="Learn Code home">
+          <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+          Learn<em>Code</em>
+        </a>
+        <p>Practical programming lessons for absolute beginners — learn by doing, one small win at a time.</p>
+      </div>
+      <div>
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="#courses">Python</a></li>
+          <li><a href="#courses">JavaScript</a></li>
+          <li><a href="#courses">HTML &amp; CSS</a></li>
+          <li><a href="#courses">C++</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="#challenges">Daily challenges</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#progress">Your progress</a></li>
+          <li><a href="#courses">Browse all courses</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#how">About</a></li>
+          <li><a href="#how">For schools</a></li>
+          <li><a href="#how">Careers</a></li>
+          <li><a href="#how">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Learn Code. Made for curious beginners.</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= LOGIN MODAL ================= -->
+<div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+  <div class="modal">
+    <button class="modal-close" id="loginClose" type="button" aria-label="Close login dialog">✕</button>
+    <h3 id="loginTitle">Welcome back</h3>
+    <p class="m-sub">Log in to pick up right where you left off.</p>
+    <form id="loginForm">
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" type="email" required placeholder="you@example.com" autocomplete="email">
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" required placeholder="••••••••" autocomplete="current-password">
+      <button class="btn btn-primary" type="submit">Log in</button>
+    </form>
+    <p class="modal-msg" id="loginMsg" role="status"></p>
+    <p class="modal-alt">New to Learn Code? <a href="#courses" id="loginSignupLink">Create a free account</a></p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Year ---------- */
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  /* ---------- Mobile nav ---------- */
+  var navToggle = document.getElementById("navToggle");
+  var mobileMenu = document.getElementById("mobileMenu");
+  navToggle.addEventListener("click", function(){
+    var open = mobileMenu.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", open ? "true" : "false");
+  });
+  mobileMenu.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){
+      mobileMenu.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");
+    });
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("in"); revealIO.unobserve(e.target); }
+    });
+  }, {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){ revealIO.observe(el); });
+
+  /* ---------- Animated counters ---------- */
+  function animateCount(el){
+    var target = parseFloat(el.getAttribute("data-count"));
+    var decimals = el.hasAttribute("data-decimal") ? 1 : 0;
+    var start = null, dur = 1300;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = (target * eased).toFixed(decimals);
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = target.toFixed(decimals);
+    }
+    requestAnimationFrame(step);
+  }
+  var countIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ animateCount(e.target); countIO.unobserve(e.target); }
+    });
+  }, {threshold:.4});
+  document.querySelectorAll("[data-count]").forEach(function(el){ countIO.observe(el); });
+
+  /* ---------- Hero: Run code ---------- */
+  var runBtn = document.getElementById("runHeroBtn");
+  var runLabel = document.getElementById("runHeroLabel");
+  var output = document.getElementById("heroOutput");
+  var heroDone = false;
+  runBtn.addEventListener("click", function(){
+    if(heroDone) return;
+    runBtn.disabled = true;
+    runLabel.textContent = "Running…";
+    output.classList.add("show");
+    var lines = output.querySelectorAll("[data-line]");
+    lines.forEach(function(l){ l.classList.remove("on"); });
+    lines.forEach(function(l, i){
+      setTimeout(function(){ l.classList.add("on"); }, 450 + i * 650);
+    });
+    setTimeout(function(){
+      heroDone = true;
+      runBtn.disabled = false;
+      runBtn.classList.add("done");
+      runLabel.textContent = "Lesson complete";
+      document.getElementById("heroBar").style.width = "100%";
+      document.getElementById("heroBarWrap").setAttribute("aria-valuenow","100");
+      document.getElementById("heroProgressText").textContent = "100% of this lesson complete";
+      document.getElementById("lessonNum").textContent = "4";
+      var xp = document.getElementById("xpCard");
+      document.getElementById("xpText").textContent = "earned — nice work!";
+      xp.classList.remove("pop"); void xp.offsetWidth; xp.classList.add("pop");
+    }, 450 + lines.length * 650 + 250);
+  });
+
+  /* ---------- Course filters ---------- */
+  var filterBtns = document.querySelectorAll("#courseFilters .filter-btn");
+  var cards = document.querySelectorAll(".course-card");
+  var emptyMsg = document.getElementById("filterEmpty");
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      filterBtns.forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      var f = btn.getAttribute("data-filter");
+      var visible = 0;
+      cards.forEach(function(card){
+        var tags = (card.getAttribute("data-tags") || "").split(" ");
+        var show = f === "all" || tags.indexOf(f) !== -1;
+        card.classList.toggle("hidden", !show);
+        if(show){
+          visible++;
+          card.classList.remove("in"); void card.offsetWidth; card.classList.add("in");
+        }
+      });
+      emptyMsg.hidden = visible !== 0;
+    });
+  });
+
+  /* ---------- Week activity bars ---------- */
+  var weekData = [
+    {d:"Mon", v:72}, {d:"Tue", v:45}, {d:"Wed", v:88}, {d:"Thu", v:30},
+    {d:"Fri", v:64}, {d:"Sat", v:0},  {d:"Sun", v:52}
+  ];
+  var todayIdx = (new Date().getDay() + 6) % 7; // Monday = 0
+  var weekRow = document.getElementById("weekRow");
+  weekData.forEach(function(day, i){
+    var done = day.v > 0;
+    var cell = document.createElement("div");
+    cell.className = "day" + (done ? " done" : "") + (i === todayIdx ? " today" : "");
+    cell.innerHTML = '<div class="d-bar"><div class="d-fill" style="height:' + day.v + '%"></div></div><span>' + day.d + "</span>";
+    cell.title = day.d + ": " + day.v + "% of daily goal";
+    weekRow.appendChild(cell);
+  });
+
+  /* ---------- Heatmap (deterministic pattern) ---------- */
+  var heat = document.getElementById("heatGrid");
+  var seed = 42;
+  function rnd(){ seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; }
+  for(var h = 0; h < 98; h++){
+    var cell = document.createElement("i");
+    var r = rnd();
+    var lvl = r < .28 ? 0 : r < .5 ? 1 : r < .72 ? 2 : r < .9 ? 3 : 4;
+    if(lvl) cell.className = "l" + lvl;
+    cell.title = lvl === 0 ? "No activity" : lvl + " lesson" + (lvl > 1 ? "s" : "") + " completed";
+    heat.appendChild(cell);
+  }
+
+  /* ---------- Skill bars animate when visible ---------- */
+  var skillIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){
+        e.target.querySelectorAll("[data-progress]").forEach(function(bar){
+          var target = bar.getAttribute("data-progress") + "%";
+          bar.style.transition = "none";
+          bar.style.width = "0";
+          void bar.offsetWidth;
+          bar.style.transition = "";
+          bar.style.width = target;
+        });
+        skillIO.unobserve(e.target);
+      }
+    });
+  }, {threshold:.35});
+  var skillWrap = document.getElementById("skillBars");
+  if(skillWrap) skillIO.observe(skillWrap);
+
+  /* ---------- Challenges ---------- */
+  var CHALLENGES = {
+    double: {
+      tag: "Array basics", title: "Double the numbers", xp: "+20 XP", fn: "doubleAll",
+      prompt: 'Write <code>doubleAll(numbers)</code> so it returns a new array where every number is multiplied by 2. Leave the original array unchanged.',
+      starter: "function doubleAll(numbers) {\n  // Your code here:\n  // Hint: numbers.map(...) is your friend\n  return numbers;\n}",
+      tests: [
+        {label: "doubleAll([1, 2, 3]) → [2, 4, 6]", args: [[1,2,3]], expected: [2,4,6]},
+        {label: "doubleAll([5]) → [10]", args: [[5]], expected: [10]},
+        {label: "doubleAll([]) → []", args: [[]], expected: []}
+      ]
+    },
+    greet: {
+      tag: "Strings", title: "Greet a learner", xp: "+10 XP", fn: "greet",
+      prompt: 'Write <code>greet(name)</code> so it returns <code>"Hello, " + name + "!"</code> — for example, <code>greet("Sam")</code> returns <code>"Hello, Sam!"</code>.',
+      starter: "function greet(name) {\n  // Return a friendly greeting\n  return \"\";\n}",
+      tests: [
+        {label: 'greet("Sam") → "Hello, Sam!"', args: ["Sam"], expected: "Hello, Sam!"},
+        {label: 'greet("Alex") → "Hello, Alex!"', args: ["Alex"], expected: "Hello, Alex!"}
+      ]
+    },
+    evens: {
+      tag: "Filtering", title: "Keep only the evens", xp: "+20 XP", fn: "evens",
+      prompt: 'Write <code>evens(numbers)</code> so it returns only the even numbers from the array, in their original order.',
+      starter: "function evens(numbers) {\n  // Your code here:\n  // Hint: numbers.filter(...) with n % 2 === 0\n  return numbers;\n}",
+      tests: [
+        {label: "evens([1, 2, 3, 4]) → [2, 4]", args: [[1,2,3,4]], expected: [2,4]},
+        {label: "evens([7, 9]) → []", args: [[7,9]], expected: []},
+        {label: "evens([10, 15, 20]) → [10, 20]", args: [[10,15,20]], expected: [10,20]}
+      ]
+    }
+  };
+
+  var currentChallenge = "double";
+  var codeInput = document.getElementById("codeInput");
+  var resultsBox = document.getElementById("testResults");
+  var verdict = document.getElementById("testVerdict");
+  var statusEl = document.getElementById("practiceStatus");
+
+  function deepEq(a, b){ return JSON.stringify(a) === JSON.stringify(b); }
+  function fmt(v){ return JSON.stringify(v); }
+
+  function loadChallenge(key){
+    currentChallenge = key;
+    var c = CHALLENGES[key];
+    document.getElementById("practiceTag").textContent = c.tag;
+    document.getElementById("practiceTitle").textContent = c.title;
+    document.getElementById("practiceXp").textContent = c.xp;
+    document.getElementById("practicePrompt").innerHTML = c.prompt;
+    codeInput.value = c.starter;
+    resultsBox.innerHTML = "";
+    verdict.textContent = "";
+    verdict.classList.remove("win");
+    statusEl.textContent = "Not run yet";
+    document.querySelectorAll(".challenge-item").forEach(function(item){
+      var active = item.getAttribute("data-challenge") === key;
+      item.classList.toggle("active", active);
+      item.setAttribute("aria-selected", active ? "true" : "false");
+    });
+  }
+
+  document.querySelectorAll(".challenge-item").forEach(function(item){
+    item.addEventListener("click", function(){ loadChallenge(item.getAttribute("data-challenge")); });
+  });
+
+  document.getElementById("resetCodeBtn").addEventListener("click", function(){
+    loadChallenge(currentChallenge);
+  });
+
+  codeInput.addEventListener("keydown", function(e){
+    if(e.key === "Tab"){
+      e.preventDefault();
+      var s = codeInput.selectionStart, en = codeInput.selectionEnd;
+      codeInput.value = codeInput.value.slice(0, s) + "  " + codeInput.value.slice(en);
+      codeInput.selectionStart = codeInput.selectionEnd = s + 2;
+    }
+    if((e.ctrlKey || e.metaKey) && e.key === "Enter"){
+      document.getElementById("runTestsBtn").click();
+    }
+  });
+  codeInput.addEventListener("input", function(){ statusEl.textContent = "Edited — run tests to check"; });
+
+  document.getElementById("runTestsBtn").addEventListener("click", function(){
+    var c = CHALLENGES[currentChallenge];
+    resultsBox.innerHTML = "";
+    verdict.textContent = "";
+    verdict.classList.remove("win");
+
+    var fn = null;
+    try {
+      fn = new Function(codeInput.value + "\n;return typeof " + c.fn + " === 'function' ? " + c.fn + " : null;")();
+    } catch(err) {
+      addRow(false, "Your code has an error: " + err.message);
+      verdict.textContent = "Fix the error above, then run the tests again.";
+      statusEl.textContent = "Syntax error";
+      return;
+    }
+    if(!fn){
+      addRow(false, "Couldn't find a function called " + c.fn + "(). Check the name matches the prompt.");
+      verdict.textContent = "Define " + c.fn + "(), then run the tests again.";
+      statusEl.textContent = "Function not found";
+      return;
+    }
+
+    var passed = 0;
+    c.tests.forEach(function(t){
+      var got, ok = false, note = "";
+      try {
+        got = fn.apply(null, t.args.map(function(a){ return Array.isArray(a) ? a.slice() : a; }));
+        ok = deepEq(got, t.expected);
+        if(!ok) note = " — got " + fmt(got);
+      } catch(err){
+        note = " — threw: " + err.message;
+      }
+      if(ok) passed++;
+      addRow(ok, t.label + (ok ? "" : note));
+    });
+
+    if(passed === c.tests.length){
+      verdict.textContent = "All tests passed — " + c.xp.replace("+","") + " earned. Nice work!";
+      verdict.classList.add("win");
+      statusEl.textContent = passed + "/" + c.tests.length + " passed";
+    } else {
+      verdict.textContent = passed + " of " + c.tests.length + " tests passed. Keep going — check the failing case above.";
+      statusEl.textContent = passed + "/" + c.tests.length + " passed";
+    }
+  });
+
+  function addRow(ok, text){
+    var row = document.createElement("div");
+    row.className = "test-row " + (ok ? "pass" : "fail");
+    row.innerHTML = '<span class="t-ico">' + (ok ? "✓" : "✕") + "</span><span></span>";
+    row.querySelector("span:last-child").textContent = text;
+    resultsBox.appendChild(row);
+  }
+
+  loadChallenge("double");
+
+  /* ---------- Login modal ---------- */
+  var modal = document.getElementById("loginModal");
+  var loginForm = document.getElementById("loginForm");
+  var loginMsg = document.getElementById("loginMsg");
+  var lastFocus = null;
+
+  function openLogin(){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    setTimeout(function(){ document.getElementById("loginEmail").focus(); }, 30);
+  }
+  function closeLogin(){
+    modal.classList.remove("open");
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    loginMsg.className = "modal-msg";
+    loginMsg.textContent = "";
+    if(lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll("[data-open-login]").forEach(function(b){
+    b.addEventListener("click", function(){
+      mobileMenu.classList.remove("open");
+      navToggle.setAttribute("aria-expanded","false");
+      openLogin();
+    });
+  });
+  document.getElementById("loginClose").addEventListener("click", closeLogin);
+  document.getElementById("loginSignupLink").addEventListener("click", closeLogin);
+  modal.addEventListener("click", function(e){ if(e.target === modal) closeLogin(); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && modal.classList.contains("open")) closeLogin();
+  });
+  loginForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var email = document.getElementById("loginEmail").value.trim();
+    loginMsg.className = "modal-msg ok";
+    loginMsg.textContent = "Welcome back! (Demo login — in the real app you'd be signed in as " + email + ".)";
+    setTimeout(closeLogin, 1600);
+  });
+})();
+</script>
+</body>
+</html>
