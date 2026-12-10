@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Course — Learn Code</title>
+<meta name="description" content="Learn JavaScript basics interactively: variables, strings, functions, arrays and conditions, with tested coding challenges and a final project in your browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="logo" href="index.html" aria-label="Learn Code home">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        Learn<em>Code</em>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="courses.html" aria-current="page">Courses</a>
+        <a href="index.html#how">How it works</a>
+        <a href="course-js.html#playground">Challenges</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" data-open-login type="button">Log in</button>
+        <a class="btn btn-primary btn-sm" href="courses.html">Start free</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="index.html#how">How it works</a>
+      <a href="course-js.html#playground">Challenges</a>
+      <button class="btn btn-ghost" data-open-login type="button">Log in</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap" style="padding-top:26px"><a class="btn btn-ghost btn-sm" href="courses.html">&larr; All courses</a> <span style="color:var(--muted-2);font-size:13px;margin-left:8px">JavaScript Course</span></div>
+
+<section class="section section-alt" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Beginner course ·≈1 hour</span>
+      <h2>JavaScript essentials</h2>
+      <p>JavaScript brings web pages to life. Learn the core ideas — variables, strings, functions, arrays and conditions — by writing real code in the playground on this page, with tests checking your work instantly. No setup; everything runs in your browser.</p>
+    </div>
+    <div class="lr-chips reveal" style="justify-content:center">
+      <span class="lr-chip hl">≈60 minutes</span><span class="lr-chip">4 modules</span><span class="lr-chip">4 tested challenges</span><span class="lr-chip">1 final project</span><span class="lr-chip">Beginner friendly</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:36px">
+  <div class="wrap">
+    <div class="lesson-body" style="max-width:820px">
+      <h3 style="margin-top:0">Module 1 · Variables &amp; strings <span style="color:var(--muted-2);font-size:13px;font-family:Inter,sans-serif">(≈10 min)</span></h3>
+      <p>JavaScript stores data in <strong>variables</strong> — named boxes you can read and update. Text lives in <strong>strings</strong> (quotes required), and the <code>+</code> operator joins them together. That is all you need for your first challenge: build a greeting.</p>
+      <pre class="ex-code">let learner = "Sam";
+let greeting = "Hello, " + learner + "!";
+console.log(greeting);  // "Hello, Sam!"</pre>
+      <p><strong>Try it:</strong> open the <a href="#playground">Greet a learner</a> challenge in the playground below.</p>
+
+      <h3>Module 2 · Functions &amp; return values <span style="color:var(--muted-2);font-size:13px;font-family:Inter,sans-serif">(≈15 min)</span></h3>
+      <p>A <strong>function</strong> packages logic you can reuse: it takes inputs (parameters), does work, and hands back a result with <code>return</code>. Note the difference between <code>console.log</code> (shows a value to humans) and <code>return</code> (gives the value to whoever called the function — which is how the tests check your work).</p>
+      <pre class="ex-code">function double(number) {
+  return number * 2;
+}
+let result = double(21);  // result is 42</pre>
+      <p><strong>Try it:</strong> <a href="#playground">Double the numbers</a> turns the same idea loose on a whole array.</p>
+
+      <h3>Module 3 · Arrays: map &amp; filter <span style="color:var(--muted-2);font-size:13px;font-family:Inter,sans-serif">(≈20 min)</span></h3>
+      <p>An <strong>array</strong> is an ordered list: <code>[1, 2, 3]</code>. Two methods do most everyday work: <code>map</code> transforms every item into a new array, and <code>filter</code> keeps only the items passing a test — neither modifies the original. The <code>%</code> remainder operator spots even numbers (<code>n % 2 === 0</code>).</p>
+      <pre class="ex-code">const prices = [10, 15, 20];
+prices.map(function(p) { return p * 2; });     // [20, 30, 40]
+prices.filter(function(p) { return p % 2 === 0; });  // [10, 20]</pre>
+      <p><strong>Try it:</strong> <a href="#playground">Keep only the evens</a> combines filter with the remainder trick.</p>
+
+      <h3>Module 4 · Final project: conditions <span style="color:var(--muted-2);font-size:13px;font-family:Inter,sans-serif">(≈15 min)</span></h3>
+      <p>Real programs decide things. <code>if / else if / else</code> picks a branch based on a condition — perfect for turning a numeric score into a verdict. Your project combines functions, return values and conditions into one small, testable tool.</p>
+      <pre class="ex-code">function gradeLabel(score) {
+  if (score >= 90) return "Distinction";
+  if (score >= 60) return "Pass";
+  return "Keep practising";
+}</pre>
+      <div class="callout tip"><b>Your mission</b><p>Pass all four playground challenges — greet, double, evens and the grade project — to complete the JavaScript course. Your code and progress save automatically on this device, and the Courses page shows your JavaScript progress bar.</p></div>
+    </div>
+  </div>
+</section>
+<!-- ================= CHALLENGES + PROGRESS ================= -->
+<section class="section" id="playground">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Practice &amp; progress</span>
+      <h2>Challenges that make it stick</h2>
+      <p>Short problems, checked as you type, worth XP toward your weekly goal. Try one right here — pick a challenge and run the tests.</p>
+    </div>
+
+    <div class="lab-grid">
+      <!-- Left: challenges + practice -->
+      <div class="panel reveal">
+        <h3>Today's challenges</h3>
+        <p class="panel-sub">New problems every day. Earn XP for every test you pass.</p>
+
+        <div class="challenge-list" id="challengeList" role="tablist" aria-label="Coding challenges">
+          <button class="challenge-item active" type="button" data-challenge="double" role="tab" aria-selected="true">
+            <span class="ci-icon" style="background:rgba(91,140,255,.15);color:#93c5fd">×2</span>
+            <span><b>Double the numbers</b><small>Return each number multiplied by 2</small></span>
+            <span class="ci-meta"><span class="xp">+20 XP</span><span class="diff diff-easy">Easy</span></span>
+          </button>
+          <button class="challenge-item" type="button" data-challenge="greet" role="tab" aria-selected="false">
+            <span class="ci-icon" style="background:rgba(52,211,153,.13);color:#6ee7b7">Hi!</span>
+            <span><b>Greet a learner</b><small>Build a friendly greeting string</small></span>
+            <span class="ci-meta"><span class="xp">+10 XP</span><span class="diff diff-easy">Easy</span></span>
+          </button>
+          <button class="challenge-item" type="button" data-challenge="evens" role="tab" aria-selected="false">
+            <span class="ci-icon" style="background:rgba(143,123,255,.15);color:#c4b5fd">2n</span>
+            <span><b>Keep only the evens</b><small>Filter an array down to even numbers</small></span>
+            <span class="ci-meta"><span class="xp">+20 XP</span><span class="diff diff-med">Medium</span></span>
+          </button>
+        </div>
+
+
+          <button class="challenge-item" type="button" data-challenge="grade" role="tab" aria-selected="false">
+            <span class="ci-icon" style="background:rgba(251,191,36,.15);color:#fcd34d">Aa</span>
+            <span style="flex:1;min-width:0"><b>Grade label maker</b><small>Final project: scores to verdicts</small></span>
+            <span class="ci-meta"><span class="xp">+30 XP</span><span class="diff diff-med">Project</span></span>
+          </button>
+
+        <div class="practice" aria-label="Challenge practice editor">
+          <div class="practice-head">
+            <span class="ph-tag" id="practiceTag">Array basics</span>
+            <b id="practiceTitle">Double the numbers</b>
+            <span class="xp" id="practiceXp" style="margin-left:auto">+20 XP</span>
+          </div>
+          <p class="practice-prompt" id="practicePrompt"></p>
+          <label class="sr-only" for="codeInput" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Your code</label>
+          <textarea id="codeInput" spellcheck="false" aria-label="Your code editor"></textarea>
+          <div class="practice-foot">
+            <button class="btn btn-primary btn-sm" id="runTestsBtn" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>
+              Run tests
+            </button>
+            <button class="btn btn-ghost btn-sm" id="resetCodeBtn" type="button">Reset starter code</button>
+            <span id="practiceStatus" style="margin-left:auto;font-size:13px;color:var(--muted-2)"></span>
+          </div>
+          <div class="test-results" id="testResults" aria-live="polite"></div>
+          <p class="test-verdict" id="testVerdict"></p>
+        </div>
+      </div>
+
+      <!-- Right: progress -->
+      <div class="panel progress-panel reveal" id="progress">
+        <div class="pp-head">
+          <div>
+            <h3>Your progress</h3>
+            <p class="panel-sub">Consistency beats cramming.</p>
+          </div>
+          <span class="streak-chip">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.7 2.3c.2-.3.9-.2 1 .2.6 2.5 1.9 4.4 3.4 6A7.9 7.9 0 0 1 21 14a8 8 0 1 1-16 0c0-3.2 1.9-5.6 3.8-7.8.6-.7 1.2-1.5 1.7-2.3.4-.6 1.1-2.2 2.2-1.6zM9 16a3.5 3.5 0 0 0 6.8 1.2c-.7-1-1.6-1.9-2.4-2.8-.3-.4-.7-.9-1.2-1.1-.6.5-1 1.2-1.6 1.9-.4.5-.9 1-1.6.8z" transform="scale(.9) translate(1.3 1)"/></svg>
+            12 days
+          </span>
+        </div>
+
+        <div class="week-row" id="weekRow" aria-label="This week's activity"></div>
+
+        <hr class="divider">
+
+        <div class="heatmap">
+          <p class="heatmap-lbl"><span>Last 14 weeks</span><span>Less → More</span></p>
+          <div class="heat-grid" id="heatGrid" aria-hidden="true"></div>
+        </div>
+
+        <hr class="divider">
+
+        <div id="skillBars">
+          <div class="skill-row">
+            <p class="skill-lbl"><span>Python</span><small data-pct>68%</small></p>
+            <div class="skill-bar"><i data-progress="68" style="width:68%;background:linear-gradient(90deg,#2563eb,#38bdf8)"></i></div>
+          </div>
+          <div class="skill-row">
+            <p class="skill-lbl"><span>JavaScript</span><small data-pct>42%</small></p>
+            <div class="skill-bar"><i data-progress="42" style="width:42%;background:linear-gradient(90deg,#d97706,#fbbf24)"></i></div>
+          </div>
+          <div class="skill-row">
+            <p class="skill-lbl"><span>HTML &amp; CSS</span><small data-pct>81%</small></p>
+            <div class="skill-bar"><i data-progress="81" style="width:81%;background:linear-gradient(90deg,#ea580c,#f472b6)"></i></div>
+          </div>
+        </div>
+
+        <div class="next-up">
+          <span class="nu-icon" aria-hidden="true">Py</span>
+          <span style="flex:1;min-width:0"><b>Next up: Grade label maker</b><small>Final project · about 10 minutes</small></span>
+          <a class="btn btn-primary btn-sm" href="#playground">Continue</a>
+        </div>
+
+        <div class="achievements">
+          <div class="badge">
+            <span class="b-ico" style="background:rgba(56,189,248,.15);color:#7dd3fc">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 17l6-6-6-6M12 19h8"/></svg>
+            </span>
+            <b>First Loop</b><small>First code written</small>
+          </div>
+          <div class="badge">
+            <span class="b-ico" style="background:rgba(249,115,22,.15);color:#fb923c">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.7 2.3c.2-.3.9-.2 1 .2.6 2.5 1.9 4.4 3.4 6A7.9 7.9 0 0 1 21 14a8 8 0 1 1-16 0c0-3.2 1.9-5.6 3.8-7.8.6-.7 1.2-1.5 1.7-2.3.4-.6 1.1-2.2 2.2-1.6z" transform="scale(.9) translate(1.3 1)"/></svg>
+            </span>
+            <b>7-Day Streak</b><small>Earned</small>
+          </div>
+          <div class="badge locked">
+            <span class="b-ico" style="background:rgba(251,191,36,.15);color:#fcd34d">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4L4.2 7.7l5.4-.8z"/></svg>
+            </span>
+            <b>Bug Hunter</b><small>Fix 10 bugs</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html" aria-label="Learn Code home">
+          <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+          Learn<em>Code</em>
+        </a>
+        <p class="footer-blurb">Short interactive lessons, coding challenges and real projects — free to start, right in your browser.</p>
+      </div>
+      <div>
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="course-html.html">HTML</a></li>
+          <li><a href="course-css.html">CSS</a></li>
+          <li><a href="course-js.html">JavaScript</a></li>
+          <li><a href="courses.html">Browse all courses</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="course-js.html#playground">Daily challenges</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="course-js.html#progress">Your progress</a></li>
+          <li><a href="courses.html">Course catalogue</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#how">About</a></li>
+          <li><a href="index.html#how">For schools</a></li>
+          <li><a href="index.html#how">Careers</a></li>
+          <li><a href="index.html#how">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Learn Code. Made for curious beginners.</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </div>
+</footer>
+<div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+  <div class="modal">
+    <button class="modal-close" id="loginClose" type="button" aria-label="Close login dialog">✕</button>
+    <h3 id="loginTitle">Welcome back</h3>
+    <p class="m-sub">Log in to pick up right where you left off.</p>
+    <form id="loginForm">
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" type="email" required placeholder="you@example.com" autocomplete="email">
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" required placeholder="••••••••" autocomplete="current-password">
+      <button class="btn btn-primary" type="submit">Log in</button>
+    </form>
+    <p class="modal-msg" id="loginMsg" role="status"></p>
+    <p class="modal-alt">New to Learn Code? <a href="courses.html" id="loginSignupLink">Create a free account</a></p>
+  </div>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/js-course.js"></script>
+</body>
+</html>

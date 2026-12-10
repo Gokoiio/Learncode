@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Course — Learn Code</title>
+<meta name="description" content="A complete interactive 2-hour CSS course for beginners with basic HTML: selectors, colors, box model, Flexbox, Grid, responsive design, animation and a final project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="logo" href="index.html" aria-label="Learn Code home">
+        <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+        Learn<em>Code</em>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="courses.html" aria-current="page">Courses</a>
+        <a href="index.html#how">How it works</a>
+        <a href="course-js.html#playground">Challenges</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-ghost btn-sm" data-open-login type="button">Log in</button>
+        <a class="btn btn-primary btn-sm" href="courses.html">Start free</a>
+      </div>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </nav>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="index.html#how">How it works</a>
+      <a href="course-js.html#playground">Challenges</a>
+      <button class="btn btn-ghost" data-open-login type="button">Log in</button>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="wrap" style="padding-top:26px"><a class="btn btn-ghost btn-sm" href="courses.html">&larr; All courses</a> <span style="color:var(--muted-2);font-size:13px;margin-left:8px">CSS Course</span></div>
+<!-- ================= CSS COURSE ================= -->
+<section class="section section-alt" id="css-course">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">New course · HTML &amp; CSS track</span>
+      <h2>CSS from zero to responsive</h2>
+      <p>Already know basic HTML? This complete 2-hour course teaches CSS step by step — colors and typography, the box model, Flexbox, Grid, responsive design and animation — with a live preview after every idea and a real website project at the end. No setup, nothing to install.</p>
+    </div>
+
+    <div class="course-shell">
+      <!-- Sidebar: tracker + lesson list -->
+      <aside class="course-side reveal" aria-label="CSS course progress and lessons">
+        <h3>CSS Course</h3>
+        <p class="cs-sub">8 lessons · ≈120 minutes · for learners with basic HTML</p>
+        <div class="overall-bar" role="progressbar" aria-label="Overall course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="overallBarWrap"><i id="overallBar"></i></div>
+        <div class="overall-label"><span id="overallLabel">0 of 8 lessons complete</span><b id="overallPct">0%</b></div>
+        <p class="overall-label" style="margin-top:6px"><span>Total XP earned</span><b id="xpTotal" style="color:#fcd34d">0 XP</b></p>
+        <nav class="lesson-nav" id="lessonNav" aria-label="Course lessons"></nav>
+        <button class="btn btn-ghost btn-sm reset-progress" id="resetProgressBtn" type="button">Reset course progress</button>
+        <p style="font-size:12px;color:var(--muted-2);margin-top:12px;line-height:1.5">Progress is saved on this device automatically. Finish every exercise and quiz in a lesson to complete it.</p>
+      </aside>
+
+      <!-- Reader -->
+      <article class="course-reader" id="lessonReader" aria-live="polite">
+        <p style="color:var(--muted)">Loading the course… If nothing appears, please enable JavaScript.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html" aria-label="Learn Code home">
+          <span class="logo-mark" aria-hidden="true">&lt;/&gt;</span>
+          Learn<em>Code</em>
+        </a>
+        <p class="footer-blurb">Short interactive lessons, coding challenges and real projects — free to start, right in your browser.</p>
+      </div>
+      <div>
+        <h4>Courses</h4>
+        <ul>
+          <li><a href="course-html.html">HTML</a></li>
+          <li><a href="course-css.html">CSS</a></li>
+          <li><a href="course-js.html">JavaScript</a></li>
+          <li><a href="courses.html">Browse all courses</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Learn</h4>
+        <ul>
+          <li><a href="course-js.html#playground">Daily challenges</a></li>
+          <li><a href="index.html#how">How it works</a></li>
+          <li><a href="course-js.html#progress">Your progress</a></li>
+          <li><a href="courses.html">Course catalogue</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html#how">About</a></li>
+          <li><a href="index.html#how">For schools</a></li>
+          <li><a href="index.html#how">Careers</a></li>
+          <li><a href="index.html#how">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Learn Code. Made for curious beginners.</span>
+      <span>Privacy · Terms · Cookies</span>
+    </div>
+  </div>
+</footer>
+<div class="modal-backdrop" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginTitle" hidden>
+  <div class="modal">
+    <button class="modal-close" id="loginClose" type="button" aria-label="Close login dialog">✕</button>
+    <h3 id="loginTitle">Welcome back</h3>
+    <p class="m-sub">Log in to pick up right where you left off.</p>
+    <form id="loginForm">
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" type="email" required placeholder="you@example.com" autocomplete="email">
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" type="password" required placeholder="••••••••" autocomplete="current-password">
+      <button class="btn btn-primary" type="submit">Log in</button>
+    </form>
+    <p class="modal-msg" id="loginMsg" role="status"></p>
+    <p class="modal-alt">New to Learn Code? <a href="courses.html" id="loginSignupLink">Create a free account</a></p>
+  </div>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/course.js"></script>
+</body>
+</html>
