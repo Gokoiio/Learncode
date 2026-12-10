@@ -20,13 +20,6 @@ A free, beginner-friendly landing page for learning to code right in the browser
 
 Just open `https://gokoiio.github.io/Learncode/index.html` in a browser — no build step or dependencies to install (aside from Google Fonts, loaded from CDN).
 
-Or serve it locally:
-
-```bash
-python3 -m http.server 8000
-# then visit http://localhost:8000
-```
-
 ## Project structure
 
 | File | Description |
