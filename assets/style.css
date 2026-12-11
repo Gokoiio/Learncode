@@ -195,6 +195,10 @@
   /* ---------- Section base ---------- */
   .section{padding:88px 0}
   .section-alt{background:var(--bg-2);border-block:1px solid var(--border)}
+  .mellowtel-banner-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(320px,1.1fr);align-items:center;gap:40px}
+  .mellowtel-banner-copy h2{font-family:"Space Grotesk",sans-serif;font-size:clamp(28px,3.6vw,40px);line-height:1.15;letter-spacing:-.02em}
+  .mellowtel-banner-copy p{color:var(--muted);font-size:16.5px;margin-top:12px;line-height:1.7}
+  .mellowtel-banner-widget{min-width:0}
   .section-head{max-width:640px;margin-bottom:42px}
   .section-head.center{margin-inline:auto;text-align:center}
   .kicker{font-family:"JetBrains Mono",monospace;font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);display:block;margin-bottom:12px}
@@ -554,6 +558,8 @@
     .nav-links,.nav-actions .btn{display:none}
     .nav-toggle{display:grid}
     .section{padding:64px 0}
+    .mellowtel-banner-grid{grid-template-columns:1fr;gap:24px}
+    .mellowtel-banner-copy{text-align:center}
     .hero{padding:52px 0 64px}
   }
   @media (max-width:540px){
