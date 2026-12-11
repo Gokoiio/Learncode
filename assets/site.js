@@ -2,7 +2,8 @@
   "use strict";
 
   /* ---------- Year ---------- */
-  document.getElementById("year").textContent = new Date().getFullYear();
+  var year = document.getElementById("year");
+  if(year) year.textContent = new Date().getFullYear();
 
   /* ---------- Mobile nav ---------- */
   var navToggle = document.getElementById("navToggle");
