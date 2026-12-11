@@ -13,7 +13,6 @@ A free, beginner-friendly landing page for learning to code right in the browser
   - **HTML & CSS** — build and style web pages
   - **C++** — core programming fundamentals
 - **Course filters** — browse by beginner-friendly, web development, or core programming
-- **How it works** — learn the idea → practice instantly → build something real
 - **Daily coding challenges** with XP / progress tracking
 
 ## View the site
