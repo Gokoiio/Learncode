@@ -240,13 +240,6 @@
   .course-link svg{transition:transform .15s}
   .course-link:hover svg{transform:translateX(3px)}
 
-  /* ---------- How it works ---------- */
-  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px}
-  .step-num{font-family:"JetBrains Mono",monospace;font-size:13px;font-weight:700;color:var(--cyan);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:16px}
-  .step h3{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:8px}
-  .step p{font-size:14.5px;color:var(--muted)}
-
   /* ---------- Challenges + progress ---------- */
   .lab-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:start}
   .panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px}
@@ -555,7 +548,6 @@
     .hero-sub{max-width:640px}
     .lab-grid{grid-template-columns:1fr}
     .progress-panel{position:static}
-    .steps-grid{grid-template-columns:1fr}
     .footer-grid{grid-template-columns:1fr 1fr}
   }
   @media (max-width:760px){
