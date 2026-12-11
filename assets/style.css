@@ -305,14 +305,20 @@
   .cta-fine{position:relative;margin-top:16px;font-size:13px;color:var(--muted-2)}
 
   /* ---------- Footer ---------- */
-  footer{border-top:1px solid var(--border);background:var(--bg-2);padding:56px 0 30px}
-  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:40px}
-  .footer-brand p{color:var(--muted);font-size:14px;margin-top:14px;max-width:280px}
-  footer h4{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);margin-bottom:15px}
-  footer ul{list-style:none;display:grid;gap:10px}
-  footer ul a{color:var(--muted);font-size:14px;transition:color .15s}
-  footer ul a:hover{color:var(--cyan)}
-  .footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted-2)}
+  footer.site-footer{border-top:1px solid var(--border);background:var(--bg-2);padding:38px 0 22px}
+  .footer-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-bottom:30px}
+  .footer-brand .logo{width:max-content}
+  .footer-brand p{color:var(--muted);font-size:14px;line-height:1.65;margin-top:14px;max-width:300px}
+  footer.site-footer h4{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text);margin:7px 0 15px}
+  footer.site-footer ul{list-style:none;display:grid;gap:10px}
+  footer.site-footer a{color:var(--muted);font-size:14px;text-decoration:none;transition:color .15s ease}
+  footer.site-footer a:hover{color:var(--cyan)}
+  footer.site-footer .logo{color:var(--text);font-size:19px}
+  footer.site-footer .logo:hover{color:var(--text)}
+  .footer-bottom{border-top:1px solid var(--border);padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted-2)}
+  .footer-legal{display:flex;align-items:center;gap:9px}
+  footer.site-footer .footer-legal a{font-size:13px;color:var(--muted-2)}
+  footer.site-footer .footer-legal a:hover{color:var(--cyan)}
 
   /* ---------- Modal ---------- */
   .modal-backdrop{
@@ -518,7 +524,7 @@
     .hero-sub{max-width:640px}
     .lab-grid{grid-template-columns:1fr}
     .progress-panel{position:static}
-    .footer-grid{grid-template-columns:1fr 1fr}
+    .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
   }
   @media (max-width:760px){
     .nav-links,.nav-actions .btn{display:none}
@@ -534,7 +540,9 @@
     .float-streak{top:-16px;right:6px}
     .float-xp{left:4px}
     .cta-card{padding:44px 22px}
-    .footer-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr;gap:26px;margin-bottom:26px}
+    footer.site-footer h4{margin-top:0}
+    .footer-bottom{align-items:flex-start;flex-direction:column;gap:10px}
     .hero-cta .btn{flex:1}
     .panel{padding:20px}
     .divider{margin:22px -20px}
