@@ -48,8 +48,4 @@
   if(html.done) { Object.keys(html.done).forEach(function(k){ if(html.done[k]) htmlDone++; }); }
   setProgress("prog-html", htmlDone, 8, htmlDone + " of 8 lessons done");
 
-  var js = readJson("lc-js-course-v1");
-  var jsDone = 0;
-  if(js.passed) { Object.keys(js.passed).forEach(function(k){ if(js.passed[k]) jsDone++; }); }
-  setProgress("prog-js", jsDone, 4, jsDone + " of 4 challenges passed");
 })();
