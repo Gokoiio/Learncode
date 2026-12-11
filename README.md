@@ -2,18 +2,17 @@
 
 Learn to Code. Build Your Future.
 
-A free, beginner-friendly landing page for learning to code right in the browser — with short interactive lessons, coding challenges, and real projects. No downloads and no setup required to get started.
+A free, beginner-friendly landing page for learning to code right in the browser — with short interactive lessons and real projects. No downloads and no setup required to get started.
 
 ## What's inside
 
 - **Hero with interactive editor preview** — a live “Run code” demo showing a Python variables lesson, with progress and XP feedback
 - **Courses built for beginners**, each starting from zero:
   - **Python** — variables, loops, functions, and your first scripts
-  - **JavaScript** — interactive pages and web apps
+  - **JavaScript** — coming soon
   - **HTML & CSS** — build and style web pages
   - **C++** — core programming fundamentals
 - **Course filters** — browse by beginner-friendly, web development, or core programming
-- **Daily coding challenges** with XP / progress tracking
 
 ## View the site
 

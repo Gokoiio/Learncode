@@ -253,49 +253,6 @@
   .course-link svg{transition:transform .15s}
   .course-link:hover svg{transform:translateX(3px)}
 
-  /* ---------- Challenges + progress ---------- */
-  .lab-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:24px;align-items:start}
-  .panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:26px}
-  .panel h3{font-family:"Space Grotesk",sans-serif;font-size:19px;font-weight:700}
-  .panel .panel-sub{color:var(--muted);font-size:14.5px;margin-top:6px}
-  .challenge-list{display:grid;gap:10px;margin-top:20px}
-  .challenge-item{
-    display:flex;align-items:center;gap:14px;text-align:left;width:100%;
-    background:var(--surface-2);border:1px solid var(--border);border-radius:14px;padding:15px 18px;color:var(--text);
-    transition:border-color .15s,background .15s;
-  }
-  .challenge-item:hover{border-color:var(--border-strong)}
-  .challenge-item.active{border-color:rgba(91,140,255,.6);background:rgba(91,140,255,.09);box-shadow:inset 3px 0 0 var(--blue)}
-  .challenge-item .ci-icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;flex:none;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px}
-  .challenge-item b{display:block;font-size:15px}
-  .challenge-item small{color:var(--muted);font-size:13px}
-  .challenge-item .ci-meta{margin-left:auto;text-align:right;flex:none}
-  .xp{font-family:"JetBrains Mono",monospace;font-size:12px;font-weight:700;color:#fcd34d}
-  .diff{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-top:3px}
-  .diff-easy{color:#6ee7b7}.diff-med{color:#fcd34d}
-  .practice{margin-top:20px;background:#080d18;border:1px solid var(--border-strong);border-radius:16px;overflow:hidden}
-  .practice-head{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--border);flex-wrap:wrap}
-  .practice-head .ph-tag{font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700;color:var(--cyan);background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.25);padding:4px 9px;border-radius:6px}
-  .practice-head b{font-size:15px}
-  .practice-prompt{padding:14px 18px 4px;font-size:14.5px;color:var(--muted)}
-  .practice-prompt code{font-family:"JetBrains Mono",monospace;color:#7dd3fc;font-size:13px;background:rgba(56,189,248,.08);padding:1px 6px;border-radius:5px}
-  #codeInput{
-    width:100%;background:transparent;border:0;resize:vertical;color:#dbe7ff;
-    font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.75;padding:14px 18px;min-height:118px;
-  }
-  #codeInput:focus{outline:none;background:rgba(91,140,255,.04)}
-  .practice-foot{display:flex;gap:10px;align-items:center;padding:14px 18px;border-top:1px solid var(--border);flex-wrap:wrap}
-  .test-results{padding:0 18px 16px;display:grid;gap:8px}
-  .test-results:empty{padding:0}
-  .test-row{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;font-family:"JetBrains Mono",monospace;padding:10px 13px;border-radius:9px;border:1px solid var(--border);background:rgba(148,163,184,.05);color:var(--muted)}
-  .test-row .t-ico{flex:none;width:19px;height:19px;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:1px}
-  .test-row.pass{border-color:rgba(52,211,153,.35);color:#a7f3d0}
-  .test-row.pass .t-ico{background:rgba(52,211,153,.2);color:#6ee7b7}
-  .test-row.fail{border-color:rgba(251,113,133,.35);color:#fecdd3}
-  .test-row.fail .t-ico{background:rgba(251,113,133,.18);color:#fda4af}
-  .test-verdict{font-size:14px;font-weight:600;padding:2px 18px 14px;color:var(--muted)}
-  .test-verdict.win{color:#6ee7b7}
-
   /* Progress dashboard */
   .progress-panel{position:sticky;top:92px}
   .pp-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
