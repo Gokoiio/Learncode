@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JavaScript Course — Learn Code</title>
-<meta name="description" content="The JavaScript course is currently in development.">
+<title>JavaScript – Complete Beginner Course — Learn Code</title>
+<meta name="description" content="Learn JavaScript from zero in seven interactive lessons. Build an interactive counter in this free 120-minute beginner course.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -38,9 +38,45 @@
   </div>
 </header>
 <main id="main">
-  <section class="section section-alt">
+  <div class="wrap js-course-crumb"><a class="btn btn-ghost btn-sm" href="courses.html#courses">&larr; All courses</a></div>
+  <section class="section section-alt js-course" id="javascript-course">
     <div class="wrap">
-      <p>working on progress</p>
+      <header class="js-course-header">
+        <div>
+          <span class="kicker">Beginner course · 120 minutes</span>
+          <h1>JavaScript – Complete Beginner Course</h1>
+          <p>Start from zero, learn the foundations of JavaScript, and build your first interactive web application. Read clear explanations, practise in small steps, and finish with a working counter project — all in your browser, with no setup.</p>
+          <div class="js-course-facts"><span>Beginner</span><span>120 minutes</span><span>7 lessons</span><span>18 exercises</span></div>
+          <a class="btn btn-primary" id="jsStartCourse" href="#jsLessonReader">Start course</a>
+        </div>
+        <aside class="js-objective-panel" aria-label="What you will learn">
+          <h2>By the end, you can</h2>
+          <ul>
+            <li>Store and work with data using variables, types and arrays.</li>
+            <li>Use conditions, functions and loops to make programs.</li>
+            <li>Respond to clicks and update a webpage with the DOM.</li>
+            <li>Build an interactive counter application from scratch.</li>
+          </ul>
+        </aside>
+      </header>
+
+      <div id="jsCompletionScreen" hidden></div>
+      <p class="js-storage-notice" id="jsStorageNotice" role="status" hidden></p>
+
+      <div class="course-shell js-course-shell">
+        <aside class="course-side js-course-side" aria-label="JavaScript course progress and lessons">
+          <h2>Course progress</h2>
+          <p class="cs-sub">7 lessons · 120 minutes · beginner</p>
+          <div class="overall-bar" id="jsOverallBarWrap" role="progressbar" aria-label="Overall course progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="jsOverallBar"></i></div>
+          <div class="overall-label"><span id="jsOverallLabel">0 of 7 lessons complete</span><b id="jsOverallPct">0%</b></div>
+          <nav class="lesson-nav" id="jsLessonNav" aria-label="JavaScript lessons"></nav>
+          <button class="btn btn-ghost btn-sm reset-progress" id="jsResetProgress" type="button">Reset course progress</button>
+          <p class="js-progress-note">Progress, exercise answers, quiz scores and your last lesson are saved on this device.</p>
+        </aside>
+        <article class="course-reader js-course-reader" id="jsLessonReader" aria-live="polite" aria-label="JavaScript lesson">
+          <p>Loading the JavaScript course… If nothing appears, please enable JavaScript.</p>
+        </article>
+      </div>
     </div>
   </section>
 </main>
@@ -80,5 +116,6 @@
   </div>
 </div>
 <script src="assets/site.js"></script>
+<script src="assets/javascript-course.js"></script>
 </body>
 </html>
