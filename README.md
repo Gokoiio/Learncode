@@ -2,39 +2,37 @@
 
 Learn to Code. Build Your Future.
 
-A free, beginner-friendly landing page for learning to code right in the browser — with short interactive lessons and real projects. No downloads and no setup required to get started.
+A beginner-friendly learning site with interactive HTML, CSS and JavaScript courses. Lessons include explanations, practice exercises, quizzes and projects that save progress in the browser.
 
 ## What's inside
 
-- **Hero with interactive editor preview** — a live “Run code” demo showing a Python variables lesson, with progress and XP feedback
-- **Courses built for beginners**, each starting from zero:
-  - **Python** — variables, loops, functions, and your first scripts
-  - **JavaScript** — coming soon
-  - **HTML & CSS** — build and style web pages
-  - **C++** — core programming fundamentals
+- **Interactive beginner courses**
+  - **HTML** — document structure, forms and a personal website project
+  - **CSS** — selectors, layout, responsive design and a website project
+  - **JavaScript** — a 120-minute, seven-lesson course with exercises, a final quiz and an interactive counter project
+  - **Python and C++** — catalogue entries for future courses
 - **Course filters** — browse by beginner-friendly, web development, or core programming
 
 ## View the site
 
-Just open `https://gokoiio.github.io/Learncode/index.html` in a browser — no build step or dependencies to install (aside from Google Fonts, loaded from CDN).
+Open `https://gokoiio.github.io/Learncode/index.html` in a browser. This static site has no build step or package dependencies (Google Fonts load from a CDN).
 
 ## Project structure
 
 | File | Description |
 | --- | --- |
-| `index.html` | The entire site — markup, styles, and JavaScript are all inline in this single file |
+| `index.html`, `courses.html`, `about.html`, `contact.html` | Site pages and course catalogue |
+| `course-html.html`, `course-css.html`, `course-js.html` | Dedicated interactive course pages |
+| `assets/style.css` | Shared responsive design system and course styles |
+| `assets/*.js` | Site navigation, catalogue interactions and course content/logic |
 | `README.md` | This file |
 
 ## Tech
 
-- Single-file static HTML/CSS/JavaScript — no framework, no build tools
-- Inline CSS in a `<style>` block and vanilla JS at the end of the document
+- Static multi-page HTML, CSS and JavaScript — no framework or build tools
+- Shared stylesheet and vanilla JavaScript files under `assets/`
 - Google Fonts: Inter, Space Grotesk, and JetBrains Mono
 
 ## Editing
 
-Everything lives in `index.html`:
-
-- Course cards are in the `#courses` section (search for `course-card`)
-- The hero editor demo and its run/progress logic are near the top of `<main>` and in the `<script>` at the end of the file
-- Colours and spacing are CSS variables under `:root` at the top of the `<style>` block — change them there to re-theme the page
+Course cards are in the `#courses` section of `courses.html`. The JavaScript course content and interactions live in `assets/javascript-course.js`, and its page structure is in `course-js.html`. Shared colors and spacing are CSS variables at the top of `assets/style.css`.

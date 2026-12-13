@@ -48,4 +48,23 @@
   if(html.done) { Object.keys(html.done).forEach(function(k){ if(html.done[k]) htmlDone++; }); }
   setProgress("prog-html", htmlDone, 8, htmlDone + " of 8 lessons done");
 
+  function updateJavascriptProgress(){
+    var js = readJson("lc-javascript-course-v1");
+    var jsDone = 0, exerciseDone = 0, bestScore = 0;
+    if(js.completedLessons) Object.keys(js.completedLessons).forEach(function(k){ if(js.completedLessons[k]) jsDone++; });
+    if(js.completedExercises) Object.keys(js.completedExercises).forEach(function(k){ if(js.completedExercises[k]) exerciseDone++; });
+    if(Array.isArray(js.quizScores)) js.quizScores.forEach(function(score){ if(typeof score === "number" && score > bestScore) bestScore = score; });
+    var quizDone = bestScore >= 7 ? 10 : bestScore;
+    var activityTotal = typeof js.activityTotal === "number" && js.activityTotal > 0 ? js.activityTotal : 35;
+    var pct = Math.round((jsDone + exerciseDone + quizDone) / activityTotal * 100);
+    var bar = document.getElementById("prog-js-bar");
+    if(!bar) return;
+    bar.style.width = pct + "%";
+    document.getElementById("prog-js-pct").textContent = pct + "%";
+    document.getElementById("prog-js-label").textContent = pct === 100 ? "Completed ✓" : (jsDone || exerciseDone || quizDone ? "In progress · " + jsDone + " of 7 lessons" : "Not started");
+  }
+  updateJavascriptProgress();
+  window.addEventListener("pageshow", updateJavascriptProgress);
+  window.addEventListener("storage", function(event){ if(event.key === "lc-javascript-course-v1") updateJavascriptProgress(); });
+
 })();

@@ -581,3 +581,87 @@
     .panel{padding:20px}
     .divider{margin:22px -20px}
   }
+
+  /* ---------- JavaScript beginner course ---------- */
+  .js-course-crumb{padding-top:22px}
+  .js-course{padding-top:42px}
+  .js-course-header{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);gap:34px;align-items:center;margin-bottom:38px}
+  .js-course-header h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(32px,4.4vw,48px);font-weight:700;letter-spacing:-.035em;line-height:1.08;max-width:780px}
+  .js-course-header p{color:var(--muted);font-size:16px;max-width:700px;margin:15px 0 18px}
+  .js-course-facts{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+  .js-course-facts span{font-size:12px;font-weight:700;color:#cbd5e1;border:1px solid var(--border);border-radius:999px;background:rgba(148,163,184,.06);padding:6px 11px}
+  .js-objective-panel{border-left:3px solid var(--cyan);background:rgba(56,189,248,.06);padding:20px 22px}
+  .js-objective-panel h2{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-bottom:8px}
+  .js-objective-panel ul{padding-left:19px;color:var(--muted);font-size:13.5px}
+  .js-objective-panel li+li{margin-top:7px}
+  .js-course-shell{grid-template-columns:286px minmax(0,1fr)}
+  .js-course-side h2{font-family:"Space Grotesk",sans-serif;font-size:18px}
+  .js-course-side .lesson-nav{max-height:min(62vh,600px);overflow-y:auto;padding-right:2px}
+  .js-course-side .lesson-nav-btn{padding:9px}
+  .js-course-side .ln-num{width:29px;height:29px}
+  .js-progress-note{font-size:12px;color:var(--muted-2);line-height:1.5;margin-top:12px}
+  .js-course-reader{overflow-wrap:anywhere}
+  .js-course-reader kbd{font-family:"JetBrains Mono",monospace;font-size:.85em;color:#dbe7ff;background:#080d18;border:1px solid var(--border-strong);border-radius:5px;padding:2px 5px}
+  .js-resource-block{border-top:1px solid var(--border);margin-top:24px;padding-top:18px}
+  .js-resource-block h3,.js-live-project h3{font-family:"Space Grotesk",sans-serif;font-size:19px;margin-bottom:7px}
+  .js-resource-block ul{list-style:none;display:grid;gap:9px;margin-top:12px}
+  .js-resource-block li{padding:11px 14px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px}
+  .js-resource-block a{color:#7dd3fc;text-decoration:underline;text-underline-offset:3px}
+  .js-resource-block small{display:block;color:var(--muted-2);font-size:12px;margin-top:3px}
+  .js-video-block p{color:var(--muted);font-size:13px}
+  .js-difficulty{font-size:11.5px;font-weight:700;color:#fcd34d;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);border-radius:999px;padding:4px 9px}
+  .js-exercise .css-editor-label{display:block}
+  .js-exercise .css-editor{display:block;min-height:145px;resize:vertical;overflow:auto;white-space:pre}
+  .js-solution{margin:0 18px 14px;color:var(--muted);font-size:13px}
+  .js-solution summary{width:max-content;max-width:100%;color:#7dd3fc;cursor:pointer;font-weight:600}
+  .js-solution p{margin:9px 0}
+  .js-solution ul{padding-left:18px}
+  .js-solution li+li{margin-top:5px}
+  .js-solution .ex-code{max-width:100%}
+  .js-check-results:empty{display:none}
+  .js-check-results{padding:0 18px 14px}
+  .js-check-summary{font-weight:700;font-size:13px;padding:10px 12px;border-radius:9px}
+  .js-check-summary.success{color:#a7f3d0;background:rgba(52,211,153,.08)}
+  .js-check-summary.needs-work{color:#fde68a;background:rgba(251,191,36,.08)}
+  .js-check-list{list-style:none;display:grid;gap:8px;margin-top:9px}
+  .js-check-list li{font-size:13px;padding:9px 11px;border:1px solid var(--border);border-radius:9px}
+  .js-check-list li.pass{color:#a7f3d0}
+  .js-check-list li.fail{color:#fecdd3}
+  .js-check-list li span{display:block;color:var(--muted);margin-top:4px}
+  .js-check-list code{font-family:"JetBrains Mono",monospace}
+  .js-live-project{border-top:1px solid var(--border);margin-top:28px;padding-top:20px}
+  .js-live-project p{font-size:13px;color:var(--muted);margin:5px 0 12px}
+  .js-live-project iframe{display:block;width:100%;height:330px;border:1px solid var(--border-strong);border-radius:12px;background:#f4f6fa}
+  .js-course-reader .complete-banner button{margin-top:14px}
+  .js-course-reader .complete-banner button:disabled{opacity:.6;cursor:not-allowed}
+  .js-quiz{border-top:1px solid var(--border);margin-top:32px;padding-top:12px}
+  .js-quiz .quiz-card{min-width:0}
+  .js-quiz .quiz-q{display:block}
+  .js-q-number{display:block;color:var(--muted-2);font-family:"JetBrains Mono",monospace;font-size:11px;margin-bottom:6px}
+  .js-quiz-progress{color:var(--muted);font-size:13px;margin:12px 0}
+  .js-quiz-result{margin-top:28px;padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--surface-2)}
+  .js-quiz-result h3{font-family:"Space Grotesk",sans-serif;font-size:36px;margin:4px 0}
+  .js-quiz-result p{color:var(--muted);margin-bottom:16px}
+  .js-completion{margin:0 0 28px}
+  .js-completion h2{font-family:"Space Grotesk",sans-serif}
+  .js-completion h3{font-size:16px;margin:22px 0 8px}
+  .js-completion p+p{margin-top:8px}
+  .js-completed-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 22px;list-style:none;text-align:left;max-width:650px;margin:12px auto;color:var(--muted);font-size:13px}
+  .js-completed-list li::before{content:"✓";color:#6ee7b7;margin-right:8px}
+  .js-completion-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:20px}
+  .js-storage-notice:not([hidden]){display:block;margin:0 0 18px;padding:11px 14px;border:1px solid rgba(251,191,36,.35);border-radius:10px;color:#fde68a;background:rgba(251,191,36,.07);font-size:13px}
+  @media(max-width:920px){
+    .js-course-header{grid-template-columns:1fr;gap:20px}
+    .js-course-shell{grid-template-columns:1fr}
+    .js-course-side{position:static}
+    .js-course-side .lesson-nav{max-height:none;grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media(max-width:560px){
+    .js-course{padding-top:32px}
+    .js-course-header h1{font-size:34px}
+    .js-course-side .lesson-nav{grid-template-columns:1fr}
+    .js-course-reader{padding:22px 18px}
+    .js-exercise .css-editor{font-size:12px;padding:12px}
+    .js-live-project iframe{height:300px}
+    .js-completed-list{grid-template-columns:1fr}
+  }
